@@ -38,3 +38,17 @@ def calculate():
             return render_template('calculator.html', printed_result="You cannot divide by zero")
 
     return render_template('calculator.html')
+from circle import Circle
+
+@app.route('/circle', methods=['GET', 'POST'])
+def circle():
+    if request.method == 'POST':
+        try:
+            radius = float(request.form['radius'])
+            c = Circle(radius)
+            result = c.perimeter()
+            return render_template('circle.html', printed_result=f'Perimeter: {result}')
+        except ValueError:
+            return render_template('circle.html', printed_result='Please enter a valid number')
+    return render_template('circle.html')
+    
