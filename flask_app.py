@@ -2,6 +2,8 @@ from flask import Flask, render_template, request
 
 from helper import perform_calculation, convert_to_float
 
+from circle import Circle # Q1a: circle.py
+
 app = Flask(__name__)  # create the instance of the flask class
 
 
@@ -38,3 +40,20 @@ def calculate():
             return render_template('calculator.html', printed_result="You cannot divide by zero")
 
     return render_template('calculator.html')
+
+@app.route('/circle', methods=['GET', 'POST']) # Q1b: circle.html
+def circle_calculator():
+    if request.method == 'POST':
+        radius_str = request.form.get('radius', '')
+        try:
+            radius = convert_to_float(value=radius_str)  # convert_to_float keeps formatting consistent
+        except ValueError:
+            return render_template('circle.html', printed_result="Cannot perform calculation with this radius")
+        c = Circle(radius)
+        perimeter = c.perimeter()
+        return render_template('circle.html', printed_result=str(perimeter)) # use str() to convert the perimeter so it can be printed in the html file
+
+    return render_template('circle.html')
+
+if __name__ == '__main__':
+    app.run(debug=True)
