@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request
 
 from helper import perform_calculation, convert_to_float
+from circle import Circle
 
 app = Flask(__name__)  # create the instance of the flask class
 
@@ -38,3 +39,18 @@ def calculate():
             return render_template('calculator.html', printed_result="You cannot divide by zero")
 
     return render_template('calculator.html')
+
+
+@app.route('/circle', methods=['GET', 'POST'])
+def circle():
+    if request.method == 'POST':
+        try:
+            radius = convert_to_float(request.form['radius'])
+        except ValueError:
+            return render_template('circle.html', printed_result="Please enter a valid number")
+
+        c = Circle(radius)
+        result = f"Perimeter: {c.perimeter():.4f} | Area: {c.area():.4f}"
+        return render_template('circle.html', printed_result=result)
+
+    return render_template('circle.html')
